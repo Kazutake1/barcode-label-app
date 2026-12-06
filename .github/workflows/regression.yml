@@ -13,6 +13,20 @@ jobs:
     steps:
       - name: Checkout pinned revision
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Build the GitHub Pages site
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697
+        with:
+          source: .
+          destination: ./_site
+      - name: Verify deployment exclusions and unchanged app files
+        run: |
+          set -euo pipefail
+          for entry in tests; do
+            test ! -e "_site/$entry"
+          done
+          for file in index.html app.js style.css sw.js manifest.webmanifest icon.svg icon-192.png icon-512.png; do
+            cmp "$file" "_site/$file"
+          done
       - name: Validate browser JavaScript syntax
         run: |
           node --version
