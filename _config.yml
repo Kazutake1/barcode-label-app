@@ -1,0 +1,14 @@
+# Keep the standard Jekyll exclusions plus development-only files.
+# Source, app assets, and development files in Git are unchanged.
+exclude:
+  - ".sass-cache/"
+  - ".jekyll-cache/"
+  - "gemfiles/"
+  - "Gemfile"
+  - "Gemfile.lock"
+  - "node_modules/"
+  - "vendor/bundle/"
+  - "vendor/cache/"
+  - "vendor/gems/"
+  - "vendor/ruby/"
+  - "tests/"
